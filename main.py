@@ -13,6 +13,7 @@ def verify(line=LINE):
     """Assert the gate rules: one line, 1-200 characters, non-blank."""
     assert isinstance(line, str), "entry must be a string"
     assert line.strip(), "entry must not be blank"
+    assert line == line.strip(), "entry must not have leading/trailing whitespace"
     assert "\n" not in line and "\r" not in line, "entry must be one line"
     assert 1 <= len(line) <= 200, f"entry must be 1-200 chars, got {len(line)}"
     return line
